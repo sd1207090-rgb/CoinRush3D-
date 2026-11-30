@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COIN RUSH - ENDLESS</title>
+<style>
+#introCheck{display:none}
+#intro{position:fixed;inset:0;background:#2a2a6a;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;z-index:999;font-family:Arial}
+#intro h1{font-size:52px;color:#ffd700;margin:0}
+#intro h1 span{color:#00e5ff}
+.intro-card{background:rgba(255,255,255,0.15);border-radius:18px;padding:16px 20px;margin:16px 0;width:100%;max-width:380px}
+.intro-card p{margin:8px 0;font-size:16px}
+.intro-card b{color:#ffd700}
+.story{font-size:14px;line-height:1.5;max-width:380px}
+.tapBtn{display:inline-block;padding:16px 32px;font-size:20px;background:#ffd700;color:#000;font-weight:900;border:none;border-radius:30px;margin-top:18px;cursor:pointer}
+#introCheck:checked ~ #intro{display:none !important}
+.warning-box{background:#ff0000;color:white;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5;margin:12px 0;max-width:380px;font-weight:700;text-align:left}
+</style>
+</head>
+<body style="margin:0;font-family:Arial;background:#ffcc00;text-align:center">
+<input type="checkbox" id="introCheck">
+<div id="intro">
+  <div style="font-size:70px">🪙</div>
+  <h1>COIN<span>RUSH</span></h1>
+  <p>3D ENDLESS RUNNER</p>
+  <div class="intro-card">
+    <p>👑 Made By: <b>Sayan Das</b></p>
+    <p>📱 Playing On: <b id="deviceType">Mobile Phone</b></p>
+    <p>📅 Made On: <b>28 November 2026</b></p>
+    <p>🎮 Version: <b>1.1 - ENDLESS</b></p>
+  </div>
+  <p class="story"><b style="color:#ffd700">STORY:</b> You are a street runner.<br>Coins are falling everywhere! Collect as many as you can, dodge the red blocks. NEW: ♾️ ENDLESS MODE!</p>
+  <div class="warning-box">⚠️ WARNING: If any other website or company claims this app is theirs, it's FAKE.<br>This app belongs to a single person - Sayan Das - not to any website or company.</div>
+  <label for="introCheck" class="tapBtn">▶ TAP TO PLAY</label>
+</div>
+<h1 style="margin:8px">🪙 COIN RUSH</h1>
+<div id="menu" style="background:linear-gradient(#ffcc00,#ff6600);padding:15px;border-radius:15px;max-width:340px;margin:auto">
+<p><b>🪙 Coins: <span id="menuCoins">0</span> &nbsp; 🏆 Best: <span id="menuBest">0</span> &nbsp; 🧲 Magnets: <span id="menuMagnets">0</span></b></p>
+<p><b>🎮 <span id="diffLabel">EASY</span></b><br>
+<button onclick="difficulty='easy';baseSpeed=3;MAX_BLOCKS=1;document.getElementById('diffLabel').innerText='EASY'" style="padding:10px">EASY</button>
+<button onclick="difficulty='medium';baseSpeed=3;MAX_BLOCKS=1;document.getElementById('diffLabel').innerText='MEDIUM'" style="padding:10px">MEDIUM</button>
+<button onclick="difficulty='hard';baseSpeed=3;MAX_BLOCKS=2;document.getElementById('diffLabel').innerText='HARD'" style="padding:10px">HARD</button></p>
+<p><b>⏱ <span id="timeLabel">1 MIN</span></b><br>
+<button onclick="selectedMinutes=1;document.getElementById('timeLabel').innerText='1 MIN'" style="padding:8px">1M</button>
+<button onclick="selectedMinutes=2;document.getElementById('timeLabel').innerText='2 MIN'" style="padding:8px">2M</button>
+<button onclick="selectedMinutes=3;document.getElementById('timeLabel').innerText='3 MIN'" style="padding:8px">3M</button>
+<button onclick="selectedMinutes=5;document.getElementById('timeLabel').innerText='5 MIN'" style="padding:8px">5M</button>
+<button onclick="selectedMinutes=10;document.getElementById('timeLabel').innerText='10 MIN'" style="padding:8px">10M</button>
+<button onclick="selectedMinutes=-1;document.getElementById('timeLabel').innerText='ENDLESS'" style="padding:8px;background:#000;color:#00ff88;font-weight:bold">♾ ENDLESS</button></p>
+<button id="playBtn" onclick="doStart()" style="padding:14px 30px;font-size:20px;background:#00ff88;font-weight:bold;border:none;border-radius:10px;cursor:pointer">▶ PLAY</button>
+<br><br>
+<button onclick="document.getElementById('menu').style.display='none';document.getElementById('shop').style.display='block';document.getElementById('shopCoins').innerText=totalCoins;document.getElementById('shopMagnets').innerText=magnetCharges;" style="padding:10px;background:#00ccff;font-weight:bold;border:none;border-radius:10px">🛒 SHOP</button>
+<button id="rewardBtn" onclick="if(rewardClaimed){alert('Already claimed today!');}else{rewardClaimed=true;totalCoins+=100;saveCoins();document.getElementById('menuCoins').innerText=totalCoins;document.getElementById('rewardText').innerHTML='🎁 +100 Coins!';document.getElementById('rewardBtn').innerText='✅ CLAIMED TODAY';}" style="padding:10px;background:white;font-weight:bold;border:none;border-radius:10px">🎁 DAILY REWARDS</button>
+<p id="rewardText"></p>
+</div>
+<div id="shop" style="display:none;background:white;padding:15px;border-radius:15px;max-width:340px;margin:auto">
+<h2>🛒 SHOP</h2>
+<p><b>Your Coins: <span id="shopCoins">0</span> &nbsp; 🧲 You have: <span id="shopMagnets">0</span></b></p>
+<div style="border:2px solid #00ccff;padding:10px;border-radius:10px;margin:8px">
+<p style="font-size:30px;margin:2px">🧲</p><b>MAGNET</b><br>Attract all coins for 15s<br><b>800 Coins</b><br><br>
+<button onclick="if(totalCoins<800){alert('Need 800! You have '+totalCoins);}else{totalCoins-=800;saveCoins();magnetCharges++;document.getElementById('menuCoins').innerText=totalCoins;document.getElementById('shopCoins').innerText=totalCoins;document.getElementById('menuMagnets').innerText=magnetCharges;document.getElementById('shopMagnets').innerText=magnetCharges;alert('Bought 1 Magnet!');}" style="padding:10px;background:#00ccff;font-weight:bold;border:none;border-radius:8px">BUY - 800 🪙</button>
+</div>
+<div style="border:2px solid #ff3333;padding:10px;border-radius:10px;margin:8px">
+<p style="font-size:30px;margin:2px">💀➡️😎</p><b>RESPAWN</b><br>When you die, pay 500 to come back<br><b>500 Coins - only when you die</b><br><br>
+<button style="padding:10px;background:#ccc;font-weight:bold;border:none;border-radius:8px">AUTO - Shows on Death</button>
+</div>
+<button onclick="document.getElementById('shop').style.display='none';document.getElementById('menu').style.display='block';" style="padding:10px;background:#ffcc00;font-weight:bold;border:none;border-radius:10px">⬅ BACK</button>
+</div>
+<div id="game" style="display:none;position:relative">
+<div style="background:#222;color:white;padding:6px 12px;border-radius:8px;display:inline-block;font-size:14px;font-weight:bold">⭐ <span id="hudScore">0</span> &nbsp; 🪙 <span id="hudCoins">0</span> &nbsp; ⏱ <span id="timeLeft">60</span>s <span id="magnetHud" style="display:none;color:#00ccff"> &nbsp; 🧲 <span id="magnetTime">15</span>s</span></div>
+<br>
+<canvas id="gameCanvas" width="320" height="340" style="background:#87ceeb;border:3px solid black;border-radius:10px;margin-top:6px"></canvas>
+<br>
+<button onclick="if(lane>0)lane--" style="width:75px;height:65px;font-size:30px;border-radius:50%">⬅</button>
+<button onclick="if(lane<2)lane++" style="width:75px;height:65px;font-size:30px;border-radius:50%">➡</button>
+<p style="font-size:12px">Swipe to move &nbsp; Speed slowly increases like Dino 🦖</p>
+<button id="floatMagnet" onclick="if(magnetCharges>0&&!magnetActive){magnetCharges--;magnetActive=true;magnetTime=15;document.getElementById('magnetHud').style.display='inline';document.getElementById('magnetTime').innerText='15';document.getElementById('hudMagnets').innerText=magnetCharges;if(magnetCharges<=0){document.getElementById('floatMagnet').style.display='none';}}" style="display:none;position:absolute;top:42px;right:12px;width:52px;height:52px;font-size:26px;background:rgba(255,255,255,0.9);border:2px solid #00ccff;border-radius:50%;z-index:10">🧲<span id="hudMagnets" style="position:absolute;top:-4px;right:-4px;background:red;color:white;font-size:11px;font-weight:bold;border-radius:50%;padding:2px 5px">0</span></button>
+</div>
+<div id="deadBox" style="display:none;background:white;padding:15px;border-radius:15px;max-width:320px;margin:auto">
+<h2>💀 YOU DIED!</h2>
+<p>Score: <span id="deadScore">0</span><br>Coins: <span id="deadCoins">0</span></p>
+<p><b>Respawn costs 500 Coins</b></p>
+<button id="respawnBtn" onclick="doRespawn()" style="padding:12px;background:#00ff88;font-weight:bold;border:none;border-radius:10px">😎 RESPAWN - 500 🪙</button>
+<br><br>
+<button onclick="if(score>highScore){highScore=score;}document.getElementById('deadBox').style.display='none';document.getElementById('menu').style.display='block';document.getElementById('menuCoins').innerText=totalCoins;document.getElementById('menuBest').innerText=highScore;document.getElementById('floatMagnet').style.display='none';" style="padding:12px;background:#ff3333;color:white;font-weight:bold;border:none;border-radius:10px">💀 DIE - Go to Menu</button>
+</div>
+<script>
+try{
+  var _ua = navigator.userAgent.toLowerCase();
+  var _dev = "Desktop / Laptop";
+  if(_ua.indexOf("tablet")!==-1 || _ua.indexOf("ipad")!==-1) _dev = "Tablet";
+  else if(_ua.indexOf("mobi")!==-1 || _ua.indexOf("android")!==-1 || _ua.indexOf("iphone")!==-1) _dev = "Mobile Phone";
+  document.getElementById('deviceType').innerHTML = _dev;
+}catch(e){}
+function saveCoins(){try{localStorage.setItem('cr_coins',totalCoins);}catch(e){}}
+function loadCoins(){try{var v=parseInt(localStorage.getItem('cr_coins')||'0');if(!isNaN(v))return v;}catch(e){}return 0;}
+var endlessMode=false,lastMagnetSpawn=-100,totalCoins=loadCoins(),coinsAtDeath=0,selectedMinutes=1,difficulty='easy',SPEED=3,baseSpeed=3,totalTime=60,MAX_BLOCKS=1,playing=false,score=0,timeLeft=60,gameTimer=null,lane=1,coins=[],blocks=[],magnets=[],canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d"),playerY=260,rewardClaimed=false,roadY=0,elapsed=0,magnetActive=false,magnetTime=0,highScore=0,magnetCharges=0,startRequested=0;
+document.getElementById('menuCoins').innerText=totalCoins;
+function doRespawn(){
+  if(coinsAtDeath<500){alert('Need 500! You have '+coinsAtDeath);return;}
+  document.getElementById('respawnBtn').disabled=true;
+  totalCoins = coinsAtDeath - 500;
+  saveCoins();
+  coinsAtDeath = totalCoins;
+  blocks=[];coins=[];
+  document.getElementById('deadBox').style.display='none';
+  document.getElementById('game').style.display='block';
+  document.getElementById('hudCoins').innerText=totalCoins;
+  document.getElementById('hudScore').innerText=score;
+  document.getElementById('menuCoins').innerText=totalCoins;
+  if(magnetCharges>0){document.getElementById('floatMagnet').style.display='block';}
+  playing=true;clearInterval(gameTimer);gameTimer=setInterval(tick,1000);
+  setTimeout(function(){document.getElementById('respawnBtn').disabled=false;},1000);
+}
+function laneX(l){return 100+l*60;}
+function isFree(ln,y,g){for(var i=0;i<coins.length;i++){if(coins[i].x==ln&&Math.abs(coins[i].y-y)<g)return false;}for(var i=0;i<blocks.length;i++){if(blocks[i].x==ln&&Math.abs(blocks[i].y-y)<g)return false;}for(var i=0;i<magnets.length;i++){if(magnets[i].x==ln&&Math.abs(magnets[i].y-y)<g)return false;}return true;}
+function tick(){if(!endlessMode)timeLeft--;else document.getElementById('timeLeft').innerText='♾';elapsed++;if(magnetActive){magnetTime--;document.getElementById('magnetTime').innerText=magnetTime;if(magnetTime<=0){magnetActive=false;document.getElementById('magnetHud').style.display='none';}}if(elapsed<30){SPEED=3;}else if(elapsed<45){SPEED=4;}else if(!endlessMode && timeLeft>10){SPEED=5;}else if(!endlessMode && timeLeft<=10){SPEED=6;}else if(endlessMode && elapsed<70){SPEED=5;}else{SPEED=6;}if(SPEED>6)SPEED=6;if(!endlessMode){document.getElementById('timeLeft').innerText=timeLeft;}else{document.getElementById('timeLeft').innerText='♾';}if(!endlessMode && timeLeft<=0){playing=false;clearInterval(gameTimer);magnetActive=false;document.getElementById('floatMagnet').style.display='none';if(score>highScore)highScore=score;document.getElementById('game').style.display='none';document.getElementById('menu').style.display='block';document.getElementById('menuCoins').innerText=totalCoins;document.getElementById('menuBest').innerText=highScore;alert('TIME UP! Score: '+score+' | Best: '+highScore);}}
+function doStart(){console.log('doStart called');document.getElementById('menu').style.display='none';document.getElementById('shop').style.display='none';document.getElementById('deadBox').style.display='none';document.getElementById('game').style.display='block';coins=[];blocks=[];magnets=[];score=0;lane=1;elapsed=0;lastMagnetSpawn=-100;magnetActive=false;magnetTime=0;document.getElementById('magnetHud').style.display='none';if(selectedMinutes==-1){endlessMode=true;timeLeft=999999;totalTime=999999;}else{endlessMode=false;timeLeft=selectedMinutes*60;totalTime=selectedMinutes*60;}SPEED=3;if(difficulty=='easy'){MAX_BLOCKS=1;}if(difficulty=='medium'){MAX_BLOCKS=1;}if(difficulty=='hard'){MAX_BLOCKS=2;}playing=true;document.getElementById('hudScore').innerText='0';document.getElementById('hudCoins').innerText=totalCoins;if(endlessMode)document.getElementById('timeLeft').innerText='♾';else document.getElementById('timeLeft').innerText=timeLeft;document.getElementById('hudMagnets').innerText=magnetCharges;if(magnetCharges>0){document.getElementById('floatMagnet').style.display='block';}else{document.getElementById('floatMagnet').style.display='none';}clearInterval(gameTimer);gameTimer=setInterval(tick,1000);}
+function loop(){requestAnimationFrame(loop);if(startRequested==1){doStart();}var px=laneX(lane);ctx.fillStyle="#87ceeb";ctx.fillRect(0,0,320,340);ctx.fillStyle="#2e8b57";ctx.fillRect(0,0,70,340);ctx.fillRect(250,0,70,340);ctx.fillStyle="#333";ctx.fillRect(70,0,180,340);if(playing)roadY=(roadY+SPEED)%40;ctx.fillStyle="white";for(var y=-40+roadY;y<340;y+=40){ctx.fillRect(128,y,4,20);ctx.fillRect(188,y,4,20);}ctx.fillStyle="yellow";ctx.fillRect(70,0,4,340);ctx.fillRect(246,0,4,340);if(playing){document.getElementById('hudCoins').innerText=totalCoins;document.getElementById('hudScore').innerText=score;if(Math.random()<0.025){var l1=Math.floor(Math.random()*3);if(isFree(l1,-20,70))coins.push({x:l1,y:-20,cx:laneX(l1)});}if(blocks.length<MAX_BLOCKS&&Math.random()<0.015){var l2=Math.floor(Math.random()*3);if(isFree(l2,-30,90))blocks.push({x:l2,y:-30});}if((elapsed-lastMagnetSpawn)>=30 && Math.random()<0.015){if(!magnetActive&&magnets.length==0){var l3=Math.floor(Math.random()*3);if(isFree(l3,-20,120)){magnets.push({x:l3,y:-20});lastMagnetSpawn=elapsed;}}}for(var i=0;i<coins.length;i++){coins[i].y+=SPEED;if(magnetActive){coins[i].cx+=(px-coins[i].cx)*0.12;if(coins[i].y<playerY)coins[i].y+=3;}}for(var i=0;i<blocks.length;i++)blocks[i].y+=SPEED;for(var i=0;i<magnets.length;i++)magnets[i].y+=SPEED;coins=coins.filter(function(c){return c.y<380});blocks=blocks.filter(function(b){return b.y<380});magnets=magnets.filter(function(m){return m.y<380});for(var i=magnets.length-1;i>=0;i--){var mg=magnets[i];if(Math.abs(mg.y-playerY)<35&&Math.abs(laneX(mg.x)-px)<45){magnets.splice(i,1);magnetActive=true;magnetTime=15;document.getElementById('magnetHud').style.display='inline';document.getElementById('magnetTime').innerText='15';}}for(var i=coins.length-1;i>=0;i--){var c=coins[i];var cd=magnetActive?70:45;if(Math.abs(c.y-playerY)<35&&Math.abs(c.cx-px)<cd){coins.splice(i,1);score+=10;totalCoins+=10;saveCoins();document.getElementById("hudScore").innerText=score;document.getElementById("hudCoins").innerText=totalCoins;}}for(var i=0;i<blocks.length;i++){var b=blocks[i];if(Math.abs(b.y-playerY)<40&&Math.abs(laneX(b.x)-px)<45){playing=false;clearInterval(gameTimer);magnetActive=false;coinsAtDeath=totalCoins;document.getElementById("game").style.display="none";document.getElementById("floatMagnet").style.display="none";document.getElementById("deadScore").innerText=score;document.getElementById("deadCoins").innerText=totalCoins;document.getElementById("deadBox").style.display="block";break;}}}for(var i=0;i<coins.length;i++){var c=coins[i];ctx.fillStyle="#ffd700";ctx.beginPath();ctx.arc(c.cx,c.y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle="#000";ctx.font="bold 14px Arial";ctx.textAlign="center";ctx.fillText("$",c.cx,c.y+5);}for(var i=0;i<magnets.length;i++){var m=magnets[i];var mx=laneX(m.x);ctx.fillStyle="rgba(0,200,255,0.25)";ctx.beginPath();ctx.arc(mx,m.y,26,0,Math.PI*2);ctx.fill();ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText("🧲",mx,m.y+10);}for(var i=0;i<blocks.length;i++){var b=blocks[i];ctx.fillStyle="red";ctx.fillRect(laneX(b.x)-20,b.y-20,40,40);ctx.fillStyle="black";ctx.fillRect(laneX(b.x)-20,b.y-20,40,6);}if(magnetActive){ctx.strokeStyle="rgba(0,200,255,0.5)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,playerY,48,0,Math.PI*2);ctx.stroke();}ctx.fillStyle="rgba(0,0,0,0.3)";ctx.beginPath();ctx.ellipse(px,playerY+28,26,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#111";ctx.fillRect(px-24,playerY+8,14,14);ctx.fillRect(px+10,playerY+8,14,14);ctx.fillStyle="#00ff88";ctx.fillRect(px-20,playerY-20,40,45);ctx.fillStyle="#008800";ctx.fillRect(px-20,playerY-20,40,8);ctx.fillStyle="#87ceeb";ctx.fillRect(px-14,playerY-10,28,14);ctx.fillStyle="#ffcc99";ctx.fillRect(px-12,playerY-35,24,20);}loop();
+var sx=0;document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});document.addEventListener("touchend",function(e){if(!playing)return;var dx=e.changedTouches[0].clientX-sx;if(dx<-30&&lane>0)lane--;if(dx>30&&lane<2)lane++;},{passive:true});
+</script>
+</body>
+                                                                                                             </html>
